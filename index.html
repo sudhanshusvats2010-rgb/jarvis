@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S. Systems</title>
+  
+  <!-- Fonts: Share Tech Mono for code, Orbitron for headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Overlay scanlines for CRT monitor effect -->
+  <div class="scanlines"></div>
+
+  <!-- Boot Sequence Overlay -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-text-container">
+      <div id="boot-log" class="boot-log">
+        <!-- JS will populate this -->
+      </div>
+      <div class="loading-bar-container">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main HUD Application -->
+  <div class="hud-container hidden" id="hud-container">
+    
+    <!-- Left Data Panel -->
+    <aside class="panel left-panel">
+      <div class="panel-header">SYS.DIAGNOSTICS</div>
+      <div class="panel-box data-stream" id="data-stream">
+        <!-- JS populated random hex data -->
+      </div>
+      <div class="panel-box diagnostics">
+        <div class="stat-row"><span>CPU</span><span id="cpu-stat">42%</span></div>
+        <div class="stat-bar"><div class="stat-fill" id="cpu-fill" style="width: 42%;"></div></div>
+        
+        <div class="stat-row"><span>MEM</span><span id="mem-stat">16GB</span></div>
+        <div class="stat-bar"><div class="stat-fill" id="mem-fill" style="width: 78%;"></div></div>
+        
+        <div class="stat-row"><span>NET</span><span id="net-stat">SECURE</span></div>
+        <div class="stat-bar"><div class="stat-fill" style="width: 100%; background: var(--secondary);"></div></div>
+      </div>
+    </aside>
+
+    <!-- Center Module -->
+    <main class="center-panel">
+      
+      <!-- Top Header / Identify -->
+      <header class="hud-header">
+        <div class="sys-title">J.A.R.V.I.S.</div>
+        <div class="sys-subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+      </header>
+      
+      <!-- The Arc Reactor / Core -->
+      <section class="core-module">
+        <div class="arc-reactor" id="arc-reactor">
+          <div class="ring ring-outer"></div>
+          <div class="ring ring-middle"></div>
+          <div class="ring ring-inner"></div>
+          <div class="core-center">
+            <i class="fa-solid fa-power-off pulse-icon" id="core-icon"></i>
+          </div>
+        </div>
+        <div class="core-status" id="core-status">SYSTEM ONLINE</div>
+      </section>
+
+      <!-- Terminal / Interaction Module -->
+      <section class="terminal-module">
+        <div class="terminal-header">
+          <span>>_ COMMAND.LOG</span>
+          <span class="pulse-dot"></span>
+        </div>
+        
+        <div class="terminal-body" id="chat-box">
+          <div class="log-entry ai-log">
+             <span class="log-prefix">[SYS]:</span> Secure connection established. Greetings, Creator.
+          </div>
+        </div>
+
+        <div class="terminal-input-area">
+          <button class="icon-btn stt-btn" id="voice-btn" title="Initiate Voice Protocol">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <div class="input-wrapper">
+            <span class="input-prefix">></span>
+            <input type="text" id="user-input" placeholder="Awaiting instruction..." autocomplete="off">
+          </div>
+          <button class="icon-btn send-btn" onclick="sendMessage()" id="send-btn" title="Execute">
+            <i class="fa-solid fa-terminal"></i>
+          </button>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- Right Data Panel -->
+    <aside class="panel right-panel">
+      <div class="panel-header">TARGET.LOCK</div>
+      <div class="panel-box tracking-grid">
+        <div class="crosshair-container">
+          <div class="crosshair"></div>
+          <div class="target-data">
+             COORD: <span id="coord-x">X.294</span> / <span id="coord-y">Y.811</span><br>
+             ELEV: <span id="elev">294.1M</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel-box system-modules">
+        <div class="module-item active"><i class="fa-solid fa-shield-halved"></i> PROTOCOL ALPHA</div>
+        <div class="module-item"><i class="fa-solid fa-satellite-dish"></i> SAT-LINK</div>
+        <div class="module-item active"><i class="fa-solid fa-layer-group"></i> DEFENSE GRID</div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
